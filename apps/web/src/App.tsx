@@ -1,20 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
+import { getPlatform } from "./platform";
+import type { PlatformKind } from "./platform";
 import "./App.css";
 
 function App() {
   const [greetMsg, setGreetMsg] = useState("");
   const [name, setName] = useState("");
+  const [platformKind, setPlatformKind] = useState<PlatformKind | null>(null);
+
+  useEffect(() => {
+    getPlatform().then((platform) => setPlatformKind(platform.kind));
+  }, []);
 
   async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
+    const platform = await getPlatform();
+    setGreetMsg(await platform.greet(name));
   }
 
   return (
     <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+      <h1>
+        Welcome to {platformKind === "tauri" ? "Tauri" : "PWA"} + React
+      </h1>
 
       <div className="row">
         <a href="https://vite.dev" target="_blank">

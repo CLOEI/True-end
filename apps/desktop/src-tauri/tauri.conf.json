@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "identifier": "com.truend.app",
   "build": {
-    "beforeDevCommand": "bun run dev",
+    "beforeDevCommand": "cd ../web && bun run dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "bun run build",
-    "frontendDist": "../dist"
+    "beforeBuildCommand": "cd ../web && bun run build",
+    "frontendDist": "../../web/dist"
   },
   "app": {
     "windows": [

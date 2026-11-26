@@ -1,0 +1,16 @@
+{
+  "name": "true-end",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "bun run --filter true-end-web dev",
+    "build": "bun run --filter true-end-web build",
+    "preview": "bun run --filter true-end-web preview",
+    "check": "bun run --filter true-end-web check",
+    "dev:desktop": "bun run --filter true-end-desktop dev",
+    "build:desktop": "bun run --filter true-end-desktop build"
+  }
+}
