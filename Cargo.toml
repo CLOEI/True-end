@@ -3,4 +3,5 @@ resolver = "3"
 members = [
     "shared",
     "apps/desktop/src-tauri",
+    "apps/backend",
 ]
